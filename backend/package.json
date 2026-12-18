@@ -1,0 +1,22 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --env-file-if-exists=.env.test ../node_modules/jest/bin/jest.js --runInBand"
+  },
+  "dependencies": {
+    "express": "5",
+    "mysql2": "3",
+    "bcrypt": "6",
+    "zod": "4",
+    "jsonwebtoken": "9",
+    "cors": "2",
+    "helmet": "8",
+    "express-rate-limit": "8"
+  },
+  "devDependencies": {
+    "jest": "30",
+    "supertest": "7"
+  }
+}

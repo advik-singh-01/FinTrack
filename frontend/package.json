@@ -1,0 +1,25 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19",
+    "react-router-dom": "7",
+    "axios": "1",
+    "recharts": "3",
+    "react-is": "19",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "vite": "7",
+    "typescript": "5",
+    "tailwindcss": "4",
+    "@tailwindcss/vite": "4"
+  }
+}

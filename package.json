@@ -1,0 +1,17 @@
+{
+  "name": "fintrack-digital-banking",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "npm start -w backend",
+    "test": "npm test -w backend",
+    "build": "npm run build -w frontend",
+    "dev": "npm run dev -w frontend"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

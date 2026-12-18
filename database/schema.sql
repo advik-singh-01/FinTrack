@@ -1,0 +1,30 @@
+CREATE TABLE users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(70) NOT NULL,
+ email VARCHAR(254) NOT NULL UNIQUE,
+ password_hash CHAR(60) NOT NULL,
+ role ENUM('customer','admin') NOT NULL DEFAULT 'customer',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE accounts (
+ number CHAR(12) PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ label VARCHAR(40) NOT NULL,
+ balance BIGINT NOT NULL DEFAULT 0,
+ CHECK(balance BETWEEN 0 AND 9000000000000),
+ FOREIGN KEY(user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE transactions (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ sender CHAR(12) NOT NULL,
+ recipient CHAR(12) NOT NULL,
+ amount BIGINT NOT NULL,
+ note VARCHAR(100) NOT NULL DEFAULT '',
+ request_key CHAR(36) NOT NULL,
+ created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+ FOREIGN KEY(sender) REFERENCES accounts(number),
+ FOREIGN KEY(recipient) REFERENCES accounts(number),
+ UNIQUE(sender,request_key),
+ CHECK(sender <> recipient AND amount BETWEEN 1 AND 100000000),
+ INDEX(sender,created_at), INDEX(recipient,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
